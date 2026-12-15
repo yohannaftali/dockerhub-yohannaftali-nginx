@@ -35,6 +35,7 @@ AGENTS.md / CHANGE_HISTORY.md    # agent guide / dated history
 CLAUDE.md                        # points agents at this file
 .env.example                     # variable names only; real .env is git-ignored
 .github/workflows/docker-publish.yml   # build+push matrix, then description sync
+.github/workflows/keepalive.yml        # monthly: re-enables the scheduled workflows
 scripts/dockerhub_update.py      # Docker Hub API helper (stdlib only, run via uv)
 scripts/dockerhub-update.sh|.ps1 # bash / PowerShell wrappers around `uv run`
 .claude/skills/                  # planner, coder, tester, reviewer, updater (see below)
@@ -46,6 +47,10 @@ scripts/dockerhub-update.sh|.ps1 # bash / PowerShell wrappers around `uv run`
   Adding or dropping a version means editing that matrix **and** the Tags table in `README.md`.
 - The workflow runs on push to `main`, weekly (Mon 03:00 UTC, to pick up upstream fixes) and
   manually. The `description` job syncs `README.md` to Docker Hub after all builds pass.
+- GitHub disables scheduled workflows after 60 days without repository activity. `keepalive.yml`
+  (1st of each month, 04:00 UTC, and manually) re-enables `docker-publish.yml` and itself through
+  the API, which resets that timer. If the weekly rebuild stops anyway, check `gh workflow list --all`
+  for `disabled_inactivity` and run `gh workflow enable docker-publish.yml`.
 - **Secrets** (GitHub repo secrets): `DOCKERHUB_USERNAME`, `DOCKERHUB_TOKEN` (Docker Hub PAT,
   scope *Read, Write, Delete*; description updates need Delete scope).
 - **Categories cannot be set via the Docker Hub API** (it silently ignores them). They are set

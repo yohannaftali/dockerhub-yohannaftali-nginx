@@ -2,6 +2,9 @@
 
 Newest first. One dated entry per notable change.
 
+## [2026-12-15] — ci: keepalive for the weekly rebuild
+- New `.github/workflows/keepalive.yml` (monthly and manual) re-enables `docker-publish.yml` and itself through the GitHub API, so GitHub's 60-day inactivity rule does not silently stop the weekly rebuild.
+
 ## [2026-11-20] — docs: README guide for updating running containers
 - New "Updating running containers" section in `README.md` (also the Docker Hub overview): `docker pull` does not change a running container; how to recreate with docker compose or plain `docker run`, plus image-specific notes.
 - Added a "With Portainer" subsection: pull happens on the stack's Docker host (not the Portainer server); Re-pull image and redeploy for stacks, Recreate with Re-pull for containers, Swarm notes.
